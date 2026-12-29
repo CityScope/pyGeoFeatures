@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "osm_type": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["node", "way", "relation"]},
+    "osm_id": {"scope": "global", "type": "int", "kind": "text"},
+    "tags": {"scope": "global", "type": "str", "kind": "text"},
+    "name": {"scope": "global", "type": "str", "kind": "text"},
+    "start_date": {"scope": "global", "type": "str", "kind": "text", "unit": "ISO 8601 date"},
+    "end_date": {"scope": "global", "type": "str", "kind": "text", "unit": "ISO 8601 date"},
+    "start_precision": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["year", "month", "day"]},
+    "end_precision": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["year", "month", "day"]},
+    "bound": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["exact", "upper", "lower"]},
+    "source": {"scope": "global", "type": "str", "kind": "text"},
+    "source_id": {"scope": "global", "type": "str", "kind": "text"},
+    "mode": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["rail", "metro", "tram", "bus"]},
+    "disused": {"scope": "global", "type": "bool", "kind": "text"},
+    "distance_m": {"scope": "global", "type": "float", "kind": "numeric", "unit": "m", "range": [0, null]}
+  }
+}

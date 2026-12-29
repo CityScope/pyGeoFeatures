@@ -1,0 +1,97 @@
+{
+ "level": "group",
+ "columns": {
+  "building_id": {
+   "info": "Source identifier of the building",
+   "definition": "Source identifier of the building (unique within source).",
+   "unit": "",
+   "country_column": "building_id",
+   "scope": "region",
+   "dtype": "str",
+   "kind": "text"
+  },
+  "built_area_m2": {
+   "info": "Gross floor area above ground",
+   "definition": "Gross floor area above ground: the source's official floor area when it has one, else sum over parts of part footprint x floors, else footprint x height / floor_height_m (see built_area_method).",
+   "unit": "",
+   "country_column": "built_area_m2",
+   "scope": "region",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  "floors_above": {
+   "info": "Floors above ground",
+   "definition": "Floors above ground (for buildings made of parts: footprint-weighted mean of the parts).",
+   "unit": "",
+   "country_column": "floors_above",
+   "scope": "region",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  "footprint_m2": {
+   "info": "Ground footprint area",
+   "definition": "Ground footprint area (true area, not projected).",
+   "unit": "",
+   "country_column": "footprint_m2",
+   "scope": "region",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    null,
+    null
+   ]
+  },
+  "height_m": {
+   "info": "Height above ground",
+   "definition": "Height above ground.",
+   "unit": "",
+   "country_column": "height_m",
+   "scope": "region",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  "use_class": {
+   "info": "Unified main use",
+   "definition": "Unified main use (see each source schema's use_map).",
+   "unit": "",
+   "country_column": "use_class",
+   "scope": "region",
+   "dtype": "str",
+   "kind": "categorical",
+   "categories": {
+    "residential": "Residential",
+    "mixed": "Mixed",
+    "commercial": "Commercial",
+    "office": "Office",
+    "industrial": "Industrial",
+    "public": "Public",
+    "education": "Education",
+    "religious": "Religious",
+    "agricultural": "Agricultural",
+    "other": "Other",
+    "unknown": "Unknown"
+   }
+  },
+  "use_original": {
+   "info": "The source's own use / occupancy code",
+   "definition": "The source's own use / occupancy code.",
+   "unit": "",
+   "country_column": "use_original",
+   "scope": "region",
+   "dtype": "str",
+   "kind": "text"
+  }
+ }
+}

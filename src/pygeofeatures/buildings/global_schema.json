@@ -1,0 +1,240 @@
+{
+ "description": "Unified building (cadaster) schema: every source in pygeofeatures.buildings returns one row per building with these columns (EPSG:4326 geometry: footprint polygon, or a point where the source has only points). Unknown values are null, never invented.",
+ "version": 1,
+ "fields": [
+  {
+   "name": "building_id",
+   "definition": "Source identifier of the building (unique within source).",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "text"
+  },
+  {
+   "name": "source",
+   "definition": "Source key, e.g. 'es_catastro', 'us_nsi', 'gba'.",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "text"
+  },
+  {
+   "name": "country",
+   "definition": "ISO 3166-1 alpha-3 code.",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "text"
+  },
+  {
+   "name": "footprint_m2",
+   "unit": "m2",
+   "definition": "Ground footprint area (true area, not projected).",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "floors_above",
+   "definition": "Floors above ground (for buildings made of parts: footprint-weighted mean of the parts).",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "floors_below",
+   "definition": "Floors below ground.",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "height_m",
+   "unit": "m",
+   "definition": "Height above ground.",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "built_area_m2",
+   "unit": "m2",
+   "definition": "Gross floor area above ground: the source's official floor area when it has one, else sum over parts of part footprint x floors, else footprint x height / floor_height_m (see built_area_method).",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "built_area_method",
+   "definition": "How built_area_m2 was obtained.",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "categorical",
+   "categories": {
+    "official": "Official floor area",
+    "floors_x_footprint": "Floors x footprint",
+    "height_x_footprint": "Height x footprint",
+    "reported_floor_area": "Reported floor area",
+    "footprint_only": "Footprint only"
+   }
+  },
+  {
+   "name": "use_class",
+   "definition": "Unified main use (see each source schema's use_map).",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "categorical",
+   "categories": {
+    "residential": "Residential",
+    "mixed": "Mixed",
+    "commercial": "Commercial",
+    "office": "Office",
+    "industrial": "Industrial",
+    "public": "Public",
+    "education": "Education",
+    "religious": "Religious",
+    "agricultural": "Agricultural",
+    "other": "Other",
+    "unknown": "Unknown"
+   }
+  },
+  {
+   "name": "use_original",
+   "definition": "The source's own use / occupancy code.",
+   "scope": "global",
+   "dtype": "str",
+   "kind": "text"
+  },
+  {
+   "name": "dwellings",
+   "definition": "Number of dwellings (housing units).",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "count",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "units",
+   "definition": "Number of building units (dwellings + premises) where the source counts them.",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "count",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "population_night",
+   "definition": "Residents estimated by the source for the building (night-time), if the source has it.",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "count",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "population_day",
+   "definition": "People in the building during the day, if the source has it.",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "count",
+   "range": [
+    0,
+    null
+   ]
+  },
+  {
+   "name": "year_built",
+   "definition": "Year of construction (start of lifespan where that is what the source records).",
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  }
+ ],
+ "floor_height_m": 3.0,
+ "use_classes": {
+  "_comment": "The use classes common to every country; each cadaster maps its own codes to one of these in its schema.json (`use_map`) or loader. `residents` / `jobs`: whether a building of the class can hold residents / jobs when the census is spread over the buildings (`metrics.cell_floor_area`). A class a source cannot tell apart is `unknown`, which holds both.",
+  "residential": {
+   "residents": true,
+   "jobs": false,
+   "description": "Homes: houses, apartment blocks, dormitories."
+  },
+  "mixed": {
+   "residents": true,
+   "jobs": true,
+   "description": "Homes with shops or offices in the same building (ground-floor commerce, live-work)."
+  },
+  "commercial": {
+   "residents": false,
+   "jobs": true,
+   "description": "Shops, markets, restaurants, hotels, leisure and other services."
+  },
+  "office": {
+   "residents": false,
+   "jobs": true,
+   "description": "Offices and business services."
+  },
+  "industrial": {
+   "residents": false,
+   "jobs": true,
+   "description": "Factories, workshops, warehouses, logistics, energy and utility plants."
+  },
+  "public": {
+   "residents": false,
+   "jobs": true,
+   "description": "Government, health, civic, transport and cultural buildings."
+  },
+  "education": {
+   "residents": false,
+   "jobs": true,
+   "description": "Schools, universities, kindergartens, research buildings."
+  },
+  "religious": {
+   "residents": false,
+   "jobs": true,
+   "description": "Places of worship."
+  },
+  "agricultural": {
+   "residents": false,
+   "jobs": true,
+   "description": "Farm buildings, barns, greenhouses."
+  },
+  "other": {
+   "residents": false,
+   "jobs": true,
+   "description": "Known to be none of the above (sheds, garages, ancillary buildings)."
+  },
+  "unknown": {
+   "residents": true,
+   "jobs": true,
+   "description": "No official use (GlobalBuildingAtlas, unmapped codes): any building can hold both."
+  }
+ }
+}

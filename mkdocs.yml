@@ -1,0 +1,141 @@
+site_name: pygeofeatures
+site_url: https://cityscope.github.io/pyGeoFeatures/
+site_description: "Geographic features with a common schema."
+repo_url: https://github.com/CityScope/pyGeoFeatures
+repo_name: CityScope/pyGeoFeatures
+edit_uri: edit/main/docs/
+exclude_docs: |
+  gen_api.py
+  requirements.txt
+  *.local.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  font:
+    text: Inter
+    code: JetBrains Mono
+  favicon: assets/favicon.svg
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/layers-triple-outline
+  palette:
+    scheme: default
+    primary: white
+    accent: red
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  accent: "#5B4B8A"
+  api:
+    package: pygeofeatures
+    src: src
+    topics:
+      OpenStreetMap: [osm]
+      Transport: [transport]
+      Buildings: [buildings]
+      Land use: [landuse]
+      Terrain: [terrain]
+      Urbanization: [urbanization]
+      Schema, cache and clients: [schema, cache, clients, api_keys]
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - docs/gen_api.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          inventories:
+            - https://docs.python.org/3/objects.inv
+          options:
+            docstring_style: google
+            docstring_section_style: table
+            docstring_options:
+              warn_missing_types: false
+              warn_unknown_params: false
+            show_root_heading: false
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            show_source: true
+            show_signature_annotations: true
+            separate_signature: true
+            signature_crossrefs: true
+            merge_init_into_class: true
+            members_order: source
+            summary: true
+            filters: ["!^_"]
+            heading_level: 2
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+  - User guide:
+      - OpenStreetMap: guide/osm.md
+      - Opening dates: guide/opening_dates.md
+      - Schemas: guide/schema.md
+      - Buildings: guide/buildings.md
+      - Land use and protected areas: guide/landuse.md
+      - Terrain: guide/terrain.md
+      - Urbanization: guide/urbanization.md
+      - Streets and tracks: guide/transport.md
+  - Sources: sources.md
+  - How it works:
+      - theory/index.md
+      - References: theory/references.md
+  - API reference: api/
+  - Contributing: https://github.com/CityScope/pyGeoFeatures/blob/main/CONTRIBUTING.md
