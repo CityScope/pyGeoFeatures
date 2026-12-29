@@ -514,7 +514,7 @@ wheels = [
 [[package]]
 name = "geohierarchy"
 version = "1.0.0"
-source = { git = "https://github.com/CityScope/geohierarchy.git#9a0067f82b0f9a8d902b09d1ab450ac947a2dfcc" }
+source = { git = "https://github.com/CityScope/geohierarchy.git#66e7b777596fa490734256580f2ce3484b88af77" }
 dependencies = [
     { name = "fiona" },
     { name = "geopandas", version = "1.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
