@@ -3,7 +3,7 @@ name = "pygeofeatures"
 version = "0.1.0"
 description = "Geographic features (OpenStreetMap and other sources) with a common schema."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 license = "EUPL-1.2"
 authors = [
     { name = "Miguel Ureña Pliego" }

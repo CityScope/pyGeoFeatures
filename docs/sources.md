@@ -21,6 +21,20 @@
 | Spain | Inventory of protected natural areas (ENP) and Natura 2000, end of 2025 (Ministry for the Ecological Transition) | Protected areas, polygon, 2025, shapefile, GML | - | `https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/servicios/banco-datos-naturaleza/enp/Enp2025_shp.zip` ; `.../3-rn2000/PS.Natura2000_2025_gml.zip` | `pygeofeatures.landuse.regions.spain.miteco` | implemented and verified |
 | Spain | OpenStreetMap extract (the sea from the coastline) (OpenStreetMap) | Parks, water, forest, sea, polygon, current, PBF | - | <https://download.geofabrik.de/> | `pygeofeatures.landuse.worldwide.osm` | implemented and verified |
 
+## Education
+
+| Country | Source | What | Licence | URL | Loader | Status |
+|---|---|---|---|---|---|---|
+| Worldwide | OpenStreetMap | Schools, kindergartens, colleges, universities | ODbL | <https://download.geofabrik.de/> | `pygeofeatures.education.worldwide.osm` | implemented |
+| Spain | State register of non-university centres (Ministry of Education) | Centres, ownership, levels, vocational training | not stated | <https://www.educacion.gob.es/centros/> | `pygeofeatures.education.regions.spain.rcd` | implemented |
+| Spain | Education services (Eurostat GISCO, from the register) | Locations | not stated for Spain | <https://gisco-services.ec.europa.eu/pub/education/> | the same | implemented |
+
+## Hazards
+
+| Country | Source | What | Licence | URL | Loader | Status |
+|---|---|---|---|---|---|---|
+| Worldwide | ANSS ComCat (USGS) | Earthquakes | public domain | <https://earthquake.usgs.gov/fdsnws/event/1/> | `pygeofeatures.hazards` | implemented |
+
 ## Terrain
 
 | Country | Source | What | Licence | URL | Loader | Status |

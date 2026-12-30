@@ -13,6 +13,21 @@
     "source_id": {"scope": "global", "type": "str", "kind": "text"},
     "mode": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["rail", "metro", "tram", "bus"]},
     "disused": {"scope": "global", "type": "bool", "kind": "text"},
-    "distance_m": {"scope": "global", "type": "float", "kind": "numeric", "unit": "m", "range": [0, null]}
+    "distance_m": {"scope": "global", "type": "float", "kind": "numeric", "unit": "m", "range": [0, null]},
+    "event_id": {"scope": "global", "type": "str", "kind": "text"},
+    "time": {"scope": "global", "type": "str", "kind": "text", "unit": "ISO 8601 UTC"},
+    "magnitude": {"scope": "global", "type": "float", "kind": "numeric", "range": [-2, 10]},
+    "magnitude_type": {"scope": "global", "type": "str", "kind": "text"},
+    "depth_km": {"scope": "global", "type": "float", "kind": "numeric", "unit": "km", "range": [-10, 800]},
+    "place": {"scope": "global", "type": "str", "kind": "text"},
+    "event_type": {"scope": "global", "type": "str", "kind": "text"},
+    "tsunami": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "ownership": {"scope": "global", "type": "str", "kind": "categorical", "categories": ["public", "private"]},
+    "level_early": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "level_primary": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "level_secondary": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "level_university": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "level_other_tertiary": {"scope": "global", "type": "bool", "kind": "categorical", "categories": ["true", "false"]},
+    "students": {"scope": "global", "type": "int", "kind": "count", "range": [0, null]}
   }
 }

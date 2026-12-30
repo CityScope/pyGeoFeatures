@@ -91,10 +91,13 @@ extra:
     topics:
       OpenStreetMap: [osm]
       Transport: [transport]
+      Points of interest: [poi]
       Buildings: [buildings]
       Land use: [landuse]
       Terrain: [terrain]
       Urbanization: [urbanization]
+      Education: [education]
+      Hazards: [hazards]
       Schema, cache and clients: [schema, cache, clients, api_keys]
 
 plugins:
@@ -104,6 +107,10 @@ plugins:
         - docs/gen_api.py
   - literate-nav:
       nav_file: SUMMARY.md
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      include_source: true
+      ignore_h1_titles: true
   - mkdocstrings:
       handlers:
         python:
@@ -138,12 +145,18 @@ nav:
   - User guide:
       - OpenStreetMap: guide/osm.md
       - Opening dates: guide/opening_dates.md
+      - Points of interest: guide/poi.md
       - Schemas: guide/schema.md
       - Buildings: guide/buildings.md
       - Land use and protected areas: guide/landuse.md
       - Terrain: guide/terrain.md
       - Urbanization: guide/urbanization.md
-      - Streets and tracks: guide/transport.md
+      - Schools and universities: guide/education.md
+      - Earthquakes: guide/hazards.md
+      - Streets, tracks, stops and lines: guide/transport.md
+  - Examples:
+      - "Cambridge: map": examples/cambridge.md
+      - "Cambridge: features": examples/cambridge_features.ipynb
   - Sources: sources.md
   - How it works:
       - theory/index.md

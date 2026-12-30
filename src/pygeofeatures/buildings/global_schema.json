@@ -180,60 +180,60 @@
  ],
  "floor_height_m": 3.0,
  "use_classes": {
-  "_comment": "The use classes common to every country; each cadaster maps its own codes to one of these in its schema.json (`use_map`) or loader. `residents` / `jobs`: whether a building of the class can hold residents / jobs when the census is spread over the buildings (`metrics.cell_floor_area`). A class a source cannot tell apart is `unknown`, which holds both.",
+  "_comment": "The use classes common to every country; each cadaster maps its own codes to one of these in its schema.json (`use_map`) or loader. `residents` / `workplaces`: whether a building of the class can hold residents / workplaces when the census is spread over the buildings (`metrics.cell_floor_area`). A class a source cannot tell apart is `unknown`, which holds both.",
   "residential": {
    "residents": true,
-   "jobs": false,
+   "workplaces": false,
    "description": "Homes: houses, apartment blocks, dormitories."
   },
   "mixed": {
    "residents": true,
-   "jobs": true,
+   "workplaces": true,
    "description": "Homes with shops or offices in the same building (ground-floor commerce, live-work)."
   },
   "commercial": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Shops, markets, restaurants, hotels, leisure and other services."
   },
   "office": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Offices and business services."
   },
   "industrial": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Factories, workshops, warehouses, logistics, energy and utility plants."
   },
   "public": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Government, health, civic, transport and cultural buildings."
   },
   "education": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Schools, universities, kindergartens, research buildings."
   },
   "religious": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Places of worship."
   },
   "agricultural": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Farm buildings, barns, greenhouses."
   },
   "other": {
    "residents": false,
-   "jobs": true,
+   "workplaces": true,
    "description": "Known to be none of the above (sheds, garages, ancillary buildings)."
   },
   "unknown": {
    "residents": true,
-   "jobs": true,
+   "workplaces": true,
    "description": "No official use (GlobalBuildingAtlas, unmapped codes): any building can hold both."
   }
  }

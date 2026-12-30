@@ -1,1 +1,1 @@
-from .loader import KINDS, cell_shares, coastline, load, sea  # noqa: F401
+from .loader import CLASSES, KINDS, SHARE_COLUMNS, area_shares, cell_shares, coastline, load, majority, sea  # noqa: F401

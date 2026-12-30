@@ -1,0 +1,1 @@
+"""Worldwide hazard sources."""

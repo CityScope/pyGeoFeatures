@@ -169,3 +169,6 @@ Thumbs.db
 
 # commands of the user
 COMMIT_COMMANDS.txt
+
+# Outputs of the example notebooks: release docs-outputs (tools/docs_outputs.py)
+*_result.html

@@ -16,11 +16,23 @@ print(existed(dated, "2005-01-01"))
 
 | Order | Source | Start | End |
 |---|---|---|---|
-| 1 | Wikidata | P1619, else P571 | P3999, else P576 |
+| 1 | Wikidata | earliest of P1619 and P729, else of P571 (all ranks but deprecated) | P3999, else P576 |
 | 2 | OpenStreetMap stations and stops | `start_date`, else `opening_date` | `end_date` |
 | 3 | OpenStreetMap roads, `bus` points only | `start_date`, else `opening_date` | not used |
 
 P571 (inception) is reported as exact but may be the start of building: check `source`.
+
+## Original opening
+
+| Case | Start |
+|---|---|
+| several dates or sources | the earliest |
+| value marked as rebuild or reopening | not an opening; other sources count only if earlier |
+| only opening year of an item under reconstruction | the same |
+| rail, metro, tram namesake within 300 m (predecessor) | the earliest of both |
+| opened up to 2 years after the closing of an undated predecessor | unknown |
+
+`rebuilt` of a station table holds the rejected date. Dates of lines are not used: a line is older than its later stations.
 
 ## Matching
 
@@ -29,7 +41,8 @@ P571 (inception) is reported as exact but may be the start of building: check `s
 | same mode, nearest | rail 300 m, metro 200 m, tram 100 m, bus 50 m (`max_distance`) |
 | nearest road | 30 m (`road_distance`) |
 | names | only between candidates within 10 m of the nearest |
-| nearest candidate without dates | next source; a farther one is never used |
+| several sources | the earliest start |
+| nearest candidate without dates | a farther one is never used |
 | disused or abandoned, no closing date | ignored |
 
 ## Columns

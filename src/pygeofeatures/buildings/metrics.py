@@ -83,9 +83,9 @@ def h3_zone(b: pd.DataFrame, resolution: int) -> pd.Series:
 
 
 def cell_floor_area(b: pd.DataFrame, resolution: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(cells, floor area open to residents, floor area open to jobs) per H3 cell holding a building's centroid / point: sorted uint64 cell ids
+    """(cells, floor area open to residents, floor area open to workplaces) per H3 cell holding a building's centroid / point: sorted uint64 cell ids
     with at least one building (gross floor area, built_area_m2). By use class: residential buildings hold residents only, every non-residential
-    class (commercial, office, industrial, public ...) jobs only, MIXED buildings both, and buildings with no official use (class `unknown`: GlobalBuildingAtlas,
+    class (commercial, office, industrial, public ...) workplaces only, MIXED buildings both, and buildings with no official use (class `unknown`: GlobalBuildingAtlas,
     unmapped codes) both: without data, any building can hold both.
 
     Args:
@@ -103,8 +103,8 @@ def cell_floor_area(b: pd.DataFrame, resolution: int) -> Tuple[np.ndarray, np.nd
     from pygeofeatures.buildings import USE_CLASS_RULES
 
     uc = b["use_class"].astype(str)
-    # which classes hold residents / jobs: `global_schema.json` ("use_classes"); a class not in it (a source that did not map) counts as unknown
+    # which classes hold residents / workplaces: `global_schema.json` ("use_classes"); a class not in it (a source that did not map) counts as unknown
     for_residents = uc.map(lambda k: USE_CLASS_RULES.get(k, USE_CLASS_RULES["unknown"])["residents"]).to_numpy(bool)
-    for_jobs = uc.map(lambda k: USE_CLASS_RULES.get(k, USE_CLASS_RULES["unknown"])["jobs"]).to_numpy(bool)
+    for_workplaces = uc.map(lambda k: USE_CLASS_RULES.get(k, USE_CLASS_RULES["unknown"])["workplaces"]).to_numpy(bool)
     u, inv = np.unique(cells, return_inverse=True)
-    return u, np.bincount(inv, weights=np.where(for_residents, ba, 0.0), minlength=len(u)), np.bincount(inv, weights=np.where(for_jobs, ba, 0.0), minlength=len(u))
+    return u, np.bincount(inv, weights=np.where(for_residents, ba, 0.0), minlength=len(u)), np.bincount(inv, weights=np.where(for_workplaces, ba, 0.0), minlength=len(u))

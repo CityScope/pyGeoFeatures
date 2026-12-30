@@ -74,7 +74,7 @@ def test_matching():
     second = station_table([station("metro", "2005", 40.41, source="second"), station("metro", "1999", 40.4, source="second")], None)
     got = opening_dates(points(["metro", "metro", "rail", "tram", "metro", "ferry", None], [40.4001, 40.41, 40.4, 40.42, 40.43, 40.4, 40.4],
                                name=["", "", "", "A", "", "", ""]), BOX, stations=[first, second])
-    assert got["start_date"].fillna("").tolist() == ["2000", "2005", "1900", "2002", "", "", "2000"]
+    assert got["start_date"].fillna("").tolist() == ["1999", "2005", "1900", "2002", "", "", "1999"]
     assert got["source"].tolist()[1] == "second" and got["distance_m"].iloc[0] == pytest.approx(11.1, abs=0.3)
 
 
@@ -129,6 +129,40 @@ def test_client_retries_and_keeps(tmp_path, monkeypatch):
     client = SparqlClient(tmp_path)
     assert client.query("q") == [{"item": "a"}] == client.query("q") and len(sent) == 2
     assert "@" not in sent[0]["headers"]["User-Agent"]
+
+
+def test_wikidata_rebuilds():
+    rows = [{**row("Q1", "P1619", "2024-10-01"), "works": "1"},
+            {**row("Q2", "P1619", "2020-01-01", lat=40.41), "rebuild": "1"}, row("Q2", "P729", "1900-01-01", lat=40.41),
+            {**row("Q3", "P1619", "2021-01-01", lat=40.42), "rebuild": "1"},
+            {**row("Q4", "P1619", "1844-06-17", lat=40.43), "works": "1"}, {**row("Q4", "P1619", "2024-11-18", lat=40.43), "works": "1"}]
+    client = Fake(rows)
+    table = load_wikidata_stations(BOX, ["rail"], client).set_index("source_id")
+    assert table["start_date"].fillna("").tolist() == ["", "1900-01-01", "", "1844-06-17"]
+    assert table["rebuilt"].fillna("").tolist() == ["2024-10-01", "", "2021-01-01", ""]
+    assert "DeprecatedRank" in client.asked[0] and "P729" in client.asked[0]
+
+
+def test_predecessor():
+    def table(*rows):
+        return station_table([station("tram", start, lat, end, name) for name, start, end, lat in rows], None)
+
+    got = table(("Elm station", "1900", "2020", 40.4), ("Elm", "2022", None, 40.401))
+    assert got["start_date"].tolist() == ["1900", "1900"]
+    got = table(("Elm station", None, "2020", 40.4), ("Elm", "2022", None, 40.401))
+    assert got["start_date"].isna().all() and got["rebuilt"].iloc[1] == "2022"
+    # too far, another name, or open since before the closing
+    for name, start, lat in (("Elm", "2022", 40.41), ("Oak", "2022", 40.401), ("Elm", "1950", 40.401)):
+        assert table(("Elm", None, "2020", 40.4), (name, start, None, lat))["start_date"].iloc[1] == start
+
+
+def test_earliest_of_the_sources_never_a_rebuild():
+    first = station_table([{**station("metro", None), "rebuilt": "2022-03-21"}, station("metro", "2001", 40.41)], None)
+    late = station_table([station("metro", "2022", source="b"), station("metro", "1990", 40.41, source="b")], None)
+    got = opening_dates(points(["metro", "metro"], [40.4, 40.41]), BOX, stations=[first, late])
+    assert got["start_date"].fillna("").tolist() == ["", "1990"]
+    early = station_table([station("metro", "1920", source="c")], None)
+    assert opening_dates(points(["metro"], [40.4]), BOX, stations=[first, early])["start_date"].iloc[0] == "1920"
 
 
 @pytest.mark.network

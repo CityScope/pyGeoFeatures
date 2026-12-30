@@ -1,0 +1,1 @@
+"""Education sources of countries."""

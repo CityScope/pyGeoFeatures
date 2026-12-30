@@ -19,6 +19,7 @@ cells = gba.h3_metrics(b, 11)                      # heights, footprint and floo
 | `load_buildings` | sources best first; an H3 cell of an earlier source is not filled again |
 | `load` | one source |
 | `buildings_with_heights` | footprints with height and built area |
+| `existing_share` | per H3 cell and year, share of floor area already built (no `year_built` = existing; demolished buildings missing) |
 
 | Column | |
 |---|---|

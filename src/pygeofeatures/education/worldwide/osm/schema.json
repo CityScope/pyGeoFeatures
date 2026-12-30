@@ -1,0 +1,7 @@
+{
+  "source": "osm",
+  "name": "OpenStreetMap",
+  "url": "https://wiki.openstreetmap.org/wiki/Key:isced:level",
+  "license": "ODbL",
+  "columns": {}
+}

@@ -20,5 +20,6 @@ pygeofeatures downloads and reads geographic features. It never reads GTFS files
 | [Land use and protected areas](guide/landuse.md) | land that cannot take housing |
 | [Terrain](guide/terrain.md) | elevation |
 | [Urbanization](guide/urbanization.md) | degree of urbanisation |
-| [Streets and tracks](guide/transport.md) | OpenStreetMap networks |
+| [Streets, tracks, stops and lines](guide/transport.md) | OpenStreetMap networks |
+| [Points of interest](guide/poi.md) | schools, health, shops, green areas |
 | [Sources](sources.md) | sources, licences, loaders |

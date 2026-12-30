@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import shapely
 
+from .dates import earliest
 from .roads import load_osm_roads
 from .stations import MODES, load_osm_stations, load_wikidata_stations
 
@@ -24,7 +25,7 @@ def opening_dates(points: gpd.GeoDataFrame, area: Any, mode: Optional[str] = Non
                   cache_dir: Optional[Union[str, Path]] = None, client: Any = None) -> gpd.GeoDataFrame:
     """Opening and closing dates of public transport points.
 
-    Each source in turn (Wikidata, then OpenStreetMap) gives the nearest station of the same mode; its dates are taken if it has any.
+    Each source (Wikidata, OpenStreetMap) gives the nearest station of the same mode; the earliest start of them wins, never one as late as a known rebuild.
     A ``bus`` point still without a start date takes that of the nearest road, with ``bound`` ``lower``: the stop is not older than the road.
 
     Args:
@@ -62,7 +63,7 @@ def opening_dates(points: gpd.GeoDataFrame, area: Any, mode: Optional[str] = Non
     crs = points.estimate_utm_crs()
     geometry = points.geometry.to_crs(crs).values
     names = _names(points)
-    free = np.ones(len(points), dtype=bool)
+    found: list[list] = [[] for _ in range(len(points))]
     for table in stations:
         # a thing out of use without a closing date would look open
         table = table[~(table["disused"] & table["end_date"].isna())]
@@ -70,9 +71,9 @@ def opening_dates(points: gpd.GeoDataFrame, area: Any, mode: Optional[str] = Non
         near = _pairs(geometry, table.to_crs(crs), limits)
         station_mode = table["mode"].to_numpy(dtype=object)[near["station"]]
         near = near[pd.isna(modes[near["point"]]) | (modes[near["point"]] == station_mode)]
-        near = near[free[near["point"]]]
-        dated = _take(out, near, table, names)
-        free[dated] = False
+        for point, distance, row in _best(near, table, names):
+            found[point].append((distance, row))
+    _write(out, found)
     buses = np.flatnonzero((modes == "bus") & out["start_date"].isna().to_numpy())
     if len(buses):
         if roads is None:
@@ -80,7 +81,12 @@ def opening_dates(points: gpd.GeoDataFrame, area: Any, mode: Optional[str] = Non
         roads = roads[~roads["disused"]]
         near = _pairs(geometry[buses], roads.to_crs(crs), np.full(len(buses), road_distance))
         near["point"] = buses[near["point"]]
-        _take(out, near, roads.assign(bound=roads["bound"].where(roads["start_date"].isna(), "lower"), source="osm:road", end_date=None), None, starts_only=True)
+        roads = roads.assign(bound=roads["bound"].where(roads["start_date"].isna(), "lower"), source="osm:road", end_date=None)
+        found = [[] for _ in range(len(points))]
+        for point, distance, row in _best(near, roads, None):
+            if not pd.isna(row["start_date"]):
+                found[point].append((distance, row))
+        _write(out, found)
     return out
 
 
@@ -98,24 +104,33 @@ def _pairs(points: np.ndarray, table: gpd.GeoDataFrame, limits: np.ndarray) -> p
     return pd.DataFrame({"point": point, "station": station, "distance": distance})
 
 
-def _take(out: gpd.GeoDataFrame, near: pd.DataFrame, table: gpd.GeoDataFrame, names: Optional[np.ndarray], starts_only: bool = False) -> np.ndarray:
-    """Writes the dates of the best candidate of each point, if it has some; returns the positions written."""
+def _best(near: pd.DataFrame, table: gpd.GeoDataFrame, names: Optional[np.ndarray]):
+    """``position of the point, distance, row`` of the best candidate of each point."""
     if near.empty:
-        return np.array([], dtype=int)
+        return
     nearest = near.groupby("point")["distance"].transform("min")
     same = np.zeros(len(near), dtype=bool)
     if names is not None:
         mine, theirs = names[near["point"]], _names(table)[near["station"]]
         same = (mine == theirs) & pd.notna(mine)
     near = near.assign(far=near["distance"] > nearest + TIE_M, other=~same).sort_values(["point", "far", "other", "distance"])
-    best = near.drop_duplicates("point")
-    found = table.iloc[best["station"].to_numpy()]
-    has = found["start_date"].notna().to_numpy()
-    if not starts_only:
-        has = has | found["end_date"].notna().to_numpy()
-    rows, found = best["point"].to_numpy()[has], found[has]
-    for column in _OUT[:-1]:
-        values = found[column].to_numpy(dtype=object)
-        out.iloc[rows, out.columns.get_loc(column)] = np.where(pd.isna(values), None, values)
-    out.iloc[rows, out.columns.get_loc("distance_m")] = best["distance"].to_numpy()[has]
-    return rows
+    for best in near.drop_duplicates("point").itertuples():
+        yield best.point, best.distance, table.iloc[best.station]
+
+
+def _write(out: gpd.GeoDataFrame, found: list) -> None:
+    """Writes the ``(distance, station)`` with the original opening of each point, else the first with a closing date."""
+    for point, candidates in enumerate(found):
+        best = earliest([row["start_date"] for _, row in candidates], [row.get("rebuilt") for _, row in candidates])
+        ends = [row["end_date"] for _, row in candidates if not pd.isna(row["end_date"])]
+        if best is None:
+            best = next((i for i, (_, row) in enumerate(candidates) if not pd.isna(row["end_date"])), None)
+            if best is None:
+                continue
+            values = {**{c: candidates[best][1][c] for c in ("end_date", "source", "source_id")}, "start_date": None, "bound": None}
+        else:
+            values = {**{c: candidates[best][1][c] for c in _OUT[:-1]}}
+        values["end_date"] = ends[0] if ends else None
+        values["distance_m"] = candidates[best][0]
+        for column, value in values.items():
+            out.iat[point, out.columns.get_loc(column)] = None if column != "distance_m" and pd.isna(value) else value

@@ -38,6 +38,21 @@ def parse_date(text: Any) -> tuple[Optional[str], Optional[str]]:
     return text, bound
 
 
+def earliest(starts: list, rebuilt: list) -> Optional[int]:
+    """The original opening among the dates of one thing.
+
+    Args:
+        starts: Partial ISO dates or None.
+        rebuilt: Partial ISO dates of rebuilds or reopenings, or None; a start that is not clearly before them is one of them.
+
+    Returns:
+        Position of the earliest usable start; None if there is none.
+    """
+    works = [r for r in rebuilt if isinstance(r, str)]
+    usable = [i for i, s in enumerate(starts) if isinstance(s, str) and all(s < r[: len(s)] for r in works)]
+    return min(usable, key=lambda i: starts[i], default=None)
+
+
 def existed(dates: pd.DataFrame, day: Union[str, dt.date]) -> pd.Series:
     """Whether each thing existed on a day.
 

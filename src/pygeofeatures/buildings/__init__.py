@@ -28,10 +28,11 @@ logger = logging.getLogger(__name__)
 GLOBAL_SCHEMA = json.loads((Path(__file__).resolve().parent / "global_schema.json").read_text(encoding="utf-8"))
 COLUMNS = [f["name"] for f in GLOBAL_SCHEMA["fields"]]
 USE_CLASSES = next(list(f["categories"]) for f in GLOBAL_SCHEMA["fields"] if f["name"] == "use_class")
-#: per use class: can its buildings hold residents / jobs (`global_schema.json`, "use_classes")
+#: per use class: can its buildings hold residents / workplaces (`global_schema.json`, "use_classes")
 USE_CLASS_RULES = {k: v for k, v in GLOBAL_SCHEMA["use_classes"].items() if not k.startswith("_")}
 assert set(USE_CLASS_RULES) == set(USE_CLASSES), "use_classes of global_schema.json must list exactly the values of the use_class field"
 from pygeofeatures.buildings.floors import FLOOR_HEIGHT_M, floors_from_height   # noqa: E402  (3 m per floor; floors = max(round(height / 3), 1))
+from pygeofeatures.buildings.existing import existing_share   # noqa: E402
 
 #: source key -> module (relative to pygeofeatures.buildings)
 SOURCES = {
@@ -213,6 +214,7 @@ def standardize(df: gpd.GeoDataFrame, source: str, country: str) -> gpd.GeoDataF
     fp = pd.to_numeric(df["footprint_m2"], errors="coerce")
     fl = pd.to_numeric(df["floors_above"], errors="coerce")
     h = pd.to_numeric(df["height_m"], errors="coerce")
+    df["height_m"] = h = h.where(h > 0)   # -1 and 0 mean unknown
     meth = df["built_area_method"].astype(object).where(ba.notna() & (ba > 0), None)
     a = ba.where(ba > 0)
     use_fl = a.isna() & (fl > 0) & (fp > 0)

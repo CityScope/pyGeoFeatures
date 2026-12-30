@@ -1,0 +1,7 @@
+{
+  "source": "usgs",
+  "name": "ANSS Comprehensive Earthquake Catalog (USGS)",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+  "license": "public domain",
+  "columns": {}
+}

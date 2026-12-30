@@ -1,0 +1,32 @@
+{
+  "source": "es_rcd",
+  "country": "ESP",
+  "name": "Registro Estatal de Centros Docentes no Universitarios; locations from Eurostat GISCO",
+  "url": "https://www.educacion.gob.es/centros/",
+  "license": "public register; GISCO states no licence for Spain",
+  "columns": {
+    "es_formacion_profesional": {
+      "scope": "country",
+      "type": "bool",
+      "kind": "categorical",
+      "categories": [
+        "true",
+        "false"
+      ]
+    },
+    "es_concertado": {
+      "scope": "country",
+      "type": "bool",
+      "kind": "categorical",
+      "categories": [
+        "true",
+        "false"
+      ]
+    },
+    "es_center_type": {
+      "scope": "country",
+      "type": "str",
+      "kind": "text"
+    }
+  }
+}
