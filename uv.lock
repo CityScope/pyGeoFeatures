@@ -351,7 +351,7 @@ wheels = [
 [[package]]
 name = "geohierarchy"
 version = "1.0.0"
-source = { git = "https://github.com/CityScope/geohierarchy.git#afb8f797dc3b14e269070219f116dd7a0499dec6" }
+source = { git = "https://github.com/CityScope/geohierarchy.git#355755ad5d044edc3778d9930ea05f3ba15ebdaa" }
 dependencies = [
     { name = "fiona" },
     { name = "geopandas" },
