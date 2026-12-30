@@ -90,12 +90,14 @@ extra:
     src: src
     topics:
       OpenStreetMap: [osm]
+      Overture: [overture]
+      Combining sources: [priority]
       Transport: [transport]
       Points of interest: [poi]
       Buildings: [buildings]
       Land use: [landuse]
       Terrain: [terrain]
-      Urbanization: [urbanization]
+      Geology: [geology]
       Education: [education]
       Schema, cache and clients: [schema, cache, clients, api_keys]
 
@@ -143,13 +145,15 @@ nav:
       - Quickstart: getting-started/quickstart.md
   - User guide:
       - OpenStreetMap: guide/osm.md
+      - Overture Maps: guide/overture.md
+      - Combining sources: guide/priority.md
       - Opening dates: guide/opening_dates.md
       - Points of interest: guide/poi.md
       - Schemas: guide/schema.md
       - Buildings: guide/buildings.md
       - Land use and protected areas: guide/landuse.md
       - Terrain: guide/terrain.md
-      - Urbanization: guide/urbanization.md
+      - Geology: guide/geology.md
       - Schools and universities: guide/education.md
       - Streets, tracks, stops and lines: guide/transport.md
   - Examples:

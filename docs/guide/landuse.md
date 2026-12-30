@@ -17,5 +17,15 @@ water = sea(coastline("region.osm.pbf"))                               # on a co
 | `area_shares` | the same for any polygons (mean of the H3 cells inside) |
 | `majority` | `landuse` from the shares: the largest, `other` where nothing is mapped; ties in the order of `CLASSES` |
 
+## Several sources
+
+```python
+from pygeofeatures.landuse import load_landuse
+
+areas = load_landuse((-71.11, 42.36, -71.09, 42.37))   # `kind`, `source`
+```
+
+[Order and rules](priority.md). The `overture` source gives the same kinds, with the sea.
+
 Official registries are in `pygeofeatures.landuse.regions`. The World Database on Protected Areas is not used: its terms forbid redistribution.
 Reading an extract needs the `osm` extra.

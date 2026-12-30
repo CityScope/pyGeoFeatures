@@ -7,6 +7,7 @@ source's own fields map onto the global schema ``pygeofeatures/buildings/global_
     from pygeofeatures import buildings
     b = buildings.load_buildings("ESP", aoi, cache_dir)        # every source covering the AOI, GBA where no cadaster has buildings
     b = buildings.load("es_catastro", aoi, cache_dir)          # one source
+    b = buildings.load_buildings_by_priority(aoi)              # every source, footprints and heights by priority
 
 None of the sources needs an API key.
 """
@@ -64,6 +65,9 @@ SOURCES = {
     "lu_act_footprints": "regions.luxembourg.act_footprints",
     "nl_bag3d": "regions.netherlands.bag3d",
     "ro_ancpi": "regions.romania.ancpi",
+    "overture": "worldwide.overture",
+    "osm": "worldwide.osm",
+    "microsoft": "worldwide.microsoft",
     "gba": "worldwide.gba",
 }
 #: the cadaster sources of each country, best first (GBA fills what none of them covers)
@@ -330,3 +334,15 @@ def buildings_with_heights(country: Optional[str], aoi: gpd.GeoDataFrame, cache_
             b["height"] = h.where(h > 0, f * FLOOR_HEIGHT_M)
             return gba.fill_heights(b.reset_index(drop=True))
     return gba.fill_heights(gba.load_buildings(aoi, cache_dir=gba_cache_dir if gba_cache_dir is not None else cache_dir))
+
+
+from pygeofeatures.buildings.areas import AREA_TYPES, non_building_areas   # noqa: E402
+from pygeofeatures.buildings.gaps import GapRule, gap_areas   # noqa: E402
+from pygeofeatures.buildings.own import OwnLayer, own_layer   # noqa: E402
+from pygeofeatures.buildings.catalog import list_sources, unique_ids   # noqa: E402
+from pygeofeatures.buildings.combined import complete_heights, load_buildings_by_priority, load_footprints, remove_overlaps, source_heights, source_values   # noqa: E402
+
+__all__ = ["GLOBAL_SCHEMA", "COLUMNS", "USE_CLASSES", "USE_CLASS_RULES", "SOURCES", "BY_COUNTRY", "NO_FOOTPRINT", "FLOOR_HEIGHT_M",
+           "floors_from_height", "existing_share", "covers", "source_schema", "cache_root", "aoi_key", "true_area_m2", "map_use", "standardize",
+           "load", "load_buildings", "buildings_with_heights", "load_footprints", "complete_heights", "load_buildings_by_priority",
+           "remove_overlaps", "source_values", "source_heights", "own_layer", "GapRule", "gap_areas", "AREA_TYPES", "non_building_areas", "OwnLayer", "list_sources", "unique_ids"]

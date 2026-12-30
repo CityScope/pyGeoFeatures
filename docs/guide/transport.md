@@ -1,6 +1,6 @@
 # Streets, tracks, stops and lines
 
-From OpenStreetMap extracts. Stations and opening dates: [Opening dates](opening_dates.md).
+From OpenStreetMap extracts and [Overture](overture.md). Stations and opening dates: [Opening dates](opening_dates.md).
 
 ```python
 from pygeofeatures.transport.railways.worldwide.osm.loader import load_railways
@@ -15,6 +15,20 @@ tracks = load_railways("region.osm.pbf")
 | streets `load`, `to_cells` | streets of an extract, per H3 cell |
 | `load_railways`, `download_railways` | rail, metro and tram tracks |
 | `services_on_tracks` | services placed on the tracks |
+
+## Several sources
+
+```python
+from pygeofeatures.transport.railways import load_tracks
+from pygeofeatures.transport.roads import load_roads
+from pygeofeatures.transport.stations import load_stations, load_stops
+from pygeofeatures.transport.streets import load_streets
+
+area = (-71.11, 42.36, -71.09, 42.37)
+streets = load_streets(area)
+```
+
+[Order and rules](priority.md). Transit lines come only from OpenStreetMap.
 
 ## Stops and lines
 

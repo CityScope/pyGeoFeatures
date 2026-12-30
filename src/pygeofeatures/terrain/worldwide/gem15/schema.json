@@ -1,0 +1,20 @@
+{
+ "source": "gem15",
+ "country": "*",
+ "name": "GEM-15 v1.1 (Google Research)",
+ "url": "https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1",
+ "license": "CC BY 4.0",
+ "attribution": "This dataset is produced by Google",
+ "coverage": "60 S to 84 N without Russia, China, Mongolia, Greenland and Antarctica",
+ "api_key": false,
+ "surface": "bare earth (dtm) or with buildings and trees (dsm)",
+ "fields": {
+  "dtm": "metres above the EGM2008 geoid, 15 m pixels, nodata -32767, bare earth, predicted by a model",
+  "dsm": "metres above the EGM2008 geoid, mean of the pixel, with buildings and trees",
+  "dsm_percentile_5": "metres, 5th percentile inside the pixel",
+  "dsm_percentile_50": "metres, median inside the pixel",
+  "dsm_percentile_95": "metres, 95th percentile inside the pixel",
+  "dsm_std": "metres, standard deviation inside the pixel"
+ },
+ "measurement": "model"
+}

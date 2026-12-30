@@ -1,5 +1,10 @@
 # References
 
+- [Overture Maps buildings](https://docs.overturemaps.org/guides/buildings/)
+- [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints)
+- [GHS-BUILT-H R2023A](https://registry.opendata.aws/ghs-built-h/)
+- [Key:height](https://wiki.openstreetmap.org/wiki/Key:height)
+- [Key:building:levels](https://wiki.openstreetmap.org/wiki/Key:building:levels)
 - [OpenStreetMap extracts, Geofabrik](https://download.geofabrik.de/)
 - [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)
 - [Areas in multipolygon relations](https://wiki.openstreetmap.org/wiki/Relation:multipolygon)
@@ -9,5 +14,13 @@
 - [Wikidata query service limits](https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual#Query_limits)
 - [OpenStreetMap Key:start_date](https://wiki.openstreetmap.org/wiki/Key:start_date)
 - Zhu, X. X. et al. (2025). GlobalBuildingAtlas. Earth Syst. Sci. Data 17. [doi:10.5194/essd-17-6647-2025](https://doi.org/10.5194/essd-17-6647-2025)
-- [GHSL: Global Human Settlement Layer](https://human-settlement.emergency.copernicus.eu/)
 - [OpenTopography](https://opentopography.org)
+- [Copernicus DEM on AWS Open Data](https://registry.opendata.aws/copernicus-dem/)
+- Hawker, L. et al. (2022). A 30 m global map of elevation with forests and buildings removed. Environmental Research Letters 17(2), 024016.
+- Batchu, V. V., Neumann, M., Li, T., Allen, B., Zhang, J., & Van Arsdale, C. (2026). *GEM-15: Global surface and terrain elevation models (15 meters) from sub-meter optical stereo imagery*. EarthArXiv preprint. <https://doi.org/10.31223/X55N75>
+- [GEDTM30](https://github.com/openlandmap/GEDTM30)
+- Styron, R. and Pagani, M. (2020). The GEM Global Active Faults Database. Earthquake Spectra 36(1_suppl), 160-180.
+- Hayes, G. P. et al. (2018). Slab2, a comprehensive subduction zone geometry model. Science 362, 58-61.
+- Wald, D. J. and Allen, T. I. (2007). Topographic slope as a proxy for seismic site conditions and amplification. Bulletin of the Seismological Society of America 97(5), 1379-1395.
+- Heath, D. C. et al. (2020). A global hybrid VS30 map with a topographic slope-based default and regional map insets. Earthquake Spectra 36(3), 1570-1584.
+- [Macrostrat](https://macrostrat.org)

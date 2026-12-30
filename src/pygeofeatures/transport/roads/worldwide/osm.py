@@ -14,7 +14,7 @@ from ...osm_tags import PREFIXES, osm_dates
 _TYPES = ("motorway", "trunk", "primary", "secondary", "tertiary")
 #: values of ``highway`` read as roads
 HIGHWAYS = [*_TYPES, *(f"{t}_link" for t in _TYPES), "unclassified", "residential", "living_street", "service", "pedestrian", "busway", "road"]
-_COLUMNS = ("name", "highway", "start_date", "end_date", "bound", "source", "source_id", "disused")
+COLUMNS = ("name", "highway", "start_date", "end_date", "bound", "source", "source_id", "disused")
 
 
 def load_osm_roads(area: Any, pbf: Union[str, Path, None] = None, output_folder: Optional[str] = None) -> gpd.GeoDataFrame:
@@ -35,5 +35,5 @@ def load_osm_roads(area: Any, pbf: Union[str, Path, None] = None, output_folder:
         tags = json.loads(text)
         rows.append({"name": tags.get("name"), "highway": tags.get("highway"), "source_id": f"way/{osm_id}", "disused": "highway" not in tags, **osm_dates(tags)})
         geometry.append(shapely.from_wkb(wkb))
-    data = {c: gpd.pd.Series([r[c] for r in rows], dtype=bool if c == "disused" else object) for c in _COLUMNS}
+    data = {c: gpd.pd.Series([r[c] for r in rows], dtype=bool if c == "disused" else object) for c in COLUMNS}
     return gpd.GeoDataFrame(data, geometry=gpd.GeoSeries(geometry, crs=4326))

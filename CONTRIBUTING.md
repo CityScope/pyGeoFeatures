@@ -6,6 +6,29 @@
 |---|---|
 | downloading and reading geographic features (OpenStreetMap, buildings, land use, parks, water, streets, rail, stops, points of interest, terrain), their schemas | areas, H3, resampling (geohierarchy); census and statistics; drawing; **anything that reads GTFS** |
 
+### Located data or statistics
+
+This package holds geographic data with a clear location. Statistics and aggregated data belong in a census package.
+
+| Question | Located data, here | Statistics, not here |
+|---|---|---|
+| What is one row or pixel? | one thing or one place | a total, mean, share or estimate of many things or people |
+| What is its geometry? | its own shape or position | a zone or cell chosen to count in |
+| Would another zoning change the value? | no | yes |
+
+| Example | Where |
+|---|---|
+| building, road, school, fault, land use polygon | here |
+| elevation model, one height per place, even with 30 m pixels | here |
+| Vs30, as a published raster | here |
+| population grid such as WorldPop (census counts spread over cells by a model), households per tract, income per municipality | statistics |
+| GHSL (degree of urbanisation, built surface, building height) and WSF settlement year | statistics, a cell summarises the settlement inside it |
+| mean elevation or number of schools per census zone | statistics, computed from the layers of this package |
+
+The size of a pixel does not decide. A raster belongs here when its pixels measure the ground itself, such as elevation and Vs30.
+
+The metrics per zone of `buildings` are at the limit and stay here. They only summarise the buildings of this package.
+
 * An independent package on top of `geohierarchy`; its code and docs name no other package of ours.
 * Search the dependencies before writing a function: shared code goes in the lowest package that needs it.
 * Check `pyproject.toml` before adding a dependency.
@@ -16,9 +39,12 @@
 |---|---|
 | `src/pygeofeatures/osm/` | extracts, DuckDB reader, Overpass, choice of source, features, relations |
 | `src/pygeofeatures/clients/` | clients of data services, shared by sources |
+| `src/pygeofeatures/overture/` | every Overture type for an area, order of the sources of combined functions |
+| `src/pygeofeatures/priority.py` | rules to combine sources |
 | `src/pygeofeatures/buildings/` | building sources, `global_schema.json` |
 | `src/pygeofeatures/landuse/` | parks, water, sea, protected areas, forest |
-| `src/pygeofeatures/terrain/`, `urbanization/` | elevation, degree of urbanisation |
+| `src/pygeofeatures/terrain/` | elevation |
+| `src/pygeofeatures/geology/` | faults, Vs30, geological units, as published |
 | `src/pygeofeatures/api_keys.py` | keys (only `terrain` needs one) |
 | `src/pygeofeatures/cache.py` | cache folders |
 | `src/pygeofeatures/schema.py`, `global_schema.json` | field definitions and validation |
@@ -26,7 +52,7 @@
 | `src/pygeofeatures/poi/` | points of interest and green areas |
 | `src/pygeofeatures/education/` | schools and universities |
 | `<topic>/{worldwide\|regions/<country>}/` | a source of a topic; made when it holds code |
-| `examples/` | notebooks; git keeps them without outputs |
+| `examples/` | one folder per example, with its notebook, script and `data/`. Downloads and results go to `data/`, which git ignores. A private example has its own `.gitignore` with `*` |
 | `tests/` | pytest, no network (network tests marked `network`, skipped by default) |
 | `docs/` | guides, theory, `gen_api.py` (API pages) |
 | `tools/check_large_files.py` | large-file check |
@@ -157,7 +183,7 @@ Markdown in `docs/`, built with Material for MkDocs.
 | `docs/guide/` | how to do one thing per page, with code that runs |
 | `docs/theory/` | formulas, meaning of each symbol, assumptions, defaults, references (`references.md`) |
 | API reference | written by `docs/gen_api.py` from the docstrings; never by hand |
-| `examples/*.ipynb` | Colab badge, install cell, **Area**, **Parameters**, one short text per step with its table or plot, map, download; runs by default in Cambridge, Massachusetts; run it before the upload of its outputs |
+| `examples/<name>/<name>.ipynb` | Colab badge, install cell, **Area**, **Parameters**, one short text per step with its table or plot, map, download; runs by default in Cambridge, Massachusetts; run it before the upload of its outputs |
 
 Git keeps the notebooks without outputs; the outputs and result pages are in the release `docs-outputs`, which the docs are built from.
 

@@ -1,0 +1,14 @@
+{
+ "source": "copernicus_dem",
+ "country": "*",
+ "name": "Copernicus DEM GLO-30 (European Space Agency, AWS Open Data)",
+ "url": "https://registry.opendata.aws/copernicus-dem/",
+ "license": "Copernicus DEM licence, free with attribution",
+ "coverage": "worldwide land, a few areas withheld",
+ "api_key": false,
+ "surface": "surface model, with buildings and trees",
+ "fields": {
+  "elevation": "metres above the EGM2008 geoid, about 30 m pixels, nodata -32767"
+ },
+ "measurement": "model"
+}

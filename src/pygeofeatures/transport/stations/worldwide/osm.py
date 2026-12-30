@@ -16,7 +16,7 @@ from ....osm import download_geofabrik, load_features
 from ...osm_tags import PREFIXES, osm_dates
 from ..table import MODES, station_table
 
-_KEYS = {"railway": ["station", "halt", "tram_stop"], "highway": ["bus_stop"], "amenity": ["bus_station"]}
+STATION_KEYS = {"railway": ["station", "halt", "tram_stop"], "highway": ["bus_stop"], "amenity": ["bus_station"]}
 #: modes of `load_osm_stops`, the heaviest first
 STOP_MODES = ("rail", "metro", "light_rail", "tram", "ferry", "bus")
 COLUMNS = ["osm_id", "osm_type", "mode", "kind", "name", "ref", "operator", "network", "lat", "lon"]
@@ -34,7 +34,7 @@ def load_osm_stations(area: Any, modes: Iterable[str] = MODES, pbf: Union[str, P
     Returns:
         The station table (`pygeofeatures.transport.stations`); ``source_id`` is ``<type>/<id>``. A station of two modes has a row for each.
     """
-    groups = [{prefix + key: values} for prefix in ("", *PREFIXES) for key, values in _KEYS.items()]
+    groups = [{prefix + key: values} for prefix in ("", *PREFIXES) for key, values in STATION_KEYS.items()]
     found = load_features(groups, area, pbf, output_folder=output_folder)
     rows, wanted = [], set(modes)
     for kind, osm_id, text, geometry in found.select("osm_type", "osm_id", "tags", "geometry").iter_rows():
@@ -42,13 +42,13 @@ def load_osm_stations(area: Any, modes: Iterable[str] = MODES, pbf: Union[str, P
         point = shapely.from_wkb(geometry)
         if point.geom_type != "Point":
             point = point.representative_point()
-        disused = not any(tags.get(key) in values for key, values in _KEYS.items())
+        disused = not any(tags.get(key) in values for key, values in STATION_KEYS.items())
         row = {"name": tags.get("name"), "source_id": f"{kind}/{osm_id}", "disused": disused, "geometry": point, **osm_dates(tags)}
-        rows += [{**row, "mode": mode} for mode in _modes(tags) if mode in wanted]
+        rows += [{**row, "mode": mode} for mode in station_modes(tags) if mode in wanted]
     return station_table(rows, area)
 
 
-def _modes(tags: dict) -> list[str]:
+def station_modes(tags: dict) -> list[str]:
     """Modes of a station or stop."""
     plain = {k.removeprefix("disused:").removeprefix("abandoned:"): v for k, v in tags.items()}
     if plain.get("highway") == "bus_stop" or plain.get("amenity") == "bus_station":

@@ -4,8 +4,11 @@
 from pygeofeatures import education
 
 schools = education.load_osm((-71.11, 42.36, -71.09, 42.37))   # worldwide
+both = education.load_schools((-71.11, 42.36, -71.09, 42.37))   # several sources
 spain = education.load_spain((-2.49, 36.82, -2.43, 36.86))     # official list
 ```
+
+`load_schools` joins the sources by [priority](priority.md). `load_overture` reads school grounds and places of [Overture](overture.md), without ownership or students.
 
 | Column | Scope | Content |
 |---|---|---|

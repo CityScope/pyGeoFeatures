@@ -1,0 +1,70 @@
+{
+  "fault_id": {
+    "type": "string",
+    "unit": null,
+    "description": "identifier inside the source"
+  },
+  "fault_name": {
+    "type": "string",
+    "unit": null,
+    "description": "name as published"
+  },
+  "slip_sense": {
+    "type": "string",
+    "unit": null,
+    "description": "published slip type as a standard name"
+  },
+  "dip_deg": {
+    "type": "float",
+    "unit": "degree",
+    "description": "dip from horizontal",
+    "range": true
+  },
+  "rake_deg": {
+    "type": "float",
+    "unit": "degree",
+    "description": "rake",
+    "range": true
+  },
+  "dip_direction_deg": {
+    "type": "float",
+    "unit": "degree clockwise from north",
+    "description": "published dip direction, compass labels converted"
+  },
+  "upper_depth_km": {
+    "type": "float",
+    "unit": "km below surface",
+    "description": "upper seismogenic depth",
+    "range": true
+  },
+  "lower_depth_km": {
+    "type": "float",
+    "unit": "km below surface",
+    "description": "lower seismogenic depth",
+    "range": true
+  },
+  "net_slip_rate_mm_yr": {
+    "type": "float",
+    "unit": "mm/yr",
+    "description": "net slip rate",
+    "range": true
+  },
+  "strike_slip_rate_mm_yr": {
+    "type": "float",
+    "unit": "mm/yr",
+    "description": "strike-slip rate",
+    "range": true
+  },
+  "vert_sep_rate_mm_yr": {
+    "type": "float",
+    "unit": "mm/yr",
+    "description": "vertical separation rate",
+    "range": true
+  },
+  "shortening_rate_mm_yr": {
+    "type": "float",
+    "unit": "mm/yr",
+    "description": "horizontal shortening rate",
+    "range": true
+  }
+}

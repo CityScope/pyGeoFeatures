@@ -7,9 +7,10 @@
 
 ``loader.load`` returns the same buildings in the unified schema of :mod:`pygeofeatures.buildings`.
 """
+from pygeofeatures.buildings.worldwide.gba.area import read_area
 from pygeofeatures.buildings.worldwide.gba.cells import built_cells
 from pygeofeatures.buildings.worldwide.gba.footprints import download_tiles, load_buildings, read_heights, tile_index, tile_name, tiles_for_bbox
 from pygeofeatures.buildings.worldwide.gba.metrics import METRIC_COLUMNS, built_area_raster, fill_heights, h3_metrics, polygon_metrics, zone_metrics
 
-__all__ = ["built_cells", "download_tiles", "load_buildings", "read_heights", "tile_index", "tile_name", "tiles_for_bbox", "METRIC_COLUMNS",
+__all__ = ["built_cells", "download_tiles", "load_buildings", "read_area", "read_heights", "tile_index", "tile_name", "tiles_for_bbox", "METRIC_COLUMNS",
            "built_area_raster", "fill_heights", "h3_metrics", "polygon_metrics", "zone_metrics"]

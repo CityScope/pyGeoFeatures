@@ -66,7 +66,7 @@ def tagged_ways(con, path: str, where: str, params: list, box: Optional[tuple]) 
     """``way_id, refs, tags`` of the ways with some tags; of a common tag only the ways with a node in the box or up to ``NEAR_DEG`` from it."""
     base = f"FROM ST_ReadOSM(?) WHERE kind = 'way' AND refs IS NOT NULL AND {where}"
     near = ""
-    if box is not None and con.sql(f"SELECT count(*) FROM (SELECT id {base} LIMIT {MANY_WAYS + 1})", params=[path, *params]).fetchone()[0] > MANY_WAYS:
+    if box is not None and con.sql(f"SELECT count(*) FROM (SELECT id {base} LIMIT {MANY_WAYS + 1})", params=[path, *params]).fetchall()[0][0] > MANY_WAYS:
         con.execute("CREATE OR REPLACE TEMP TABLE _near AS SELECT id FROM ST_ReadOSM(?) WHERE kind = 'node' AND lon BETWEEN ? AND ? AND lat BETWEEN ? AND ?",
                     [path, box[0] - NEAR_DEG, box[2] + NEAR_DEG, box[1] - NEAR_DEG, box[3] + NEAR_DEG])
         con.execute(f"CREATE OR REPLACE TEMP TABLE _near_ways AS SELECT DISTINCT way_id FROM (SELECT id AS way_id, unnest(refs) AS node_id {base}) WHERE node_id IN (SELECT id FROM _near)", [path, *params])

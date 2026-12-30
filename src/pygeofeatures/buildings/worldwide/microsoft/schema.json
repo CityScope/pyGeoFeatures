@@ -1,0 +1,23 @@
+{
+ "source": "microsoft",
+ "country": "*",
+ "name": "Microsoft Global ML Building Footprints",
+ "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+ "license": "ODbL 1.0",
+ "coverage": "worldwide except where Microsoft publishes no tiles; heights only in part of it",
+ "api_key": false,
+ "fields": {
+  "building_id": "quadkey tile and row",
+  "footprint_m2": "area of the geometry",
+  "height_m": "height (-1 is unknown)",
+  "built_area_m2": "footprint x height, else footprint"
+ },
+ "use_map": {},
+ "measurement": "model",
+ "country_columns": {
+  "building_id": "building_id",
+  "footprint_m2": "footprint_m2",
+  "built_area_m2": "built_area_m2",
+  "height_m": "height_m"
+ }
+}

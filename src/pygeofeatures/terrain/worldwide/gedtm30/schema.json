@@ -1,0 +1,14 @@
+{
+ "source": "gedtm30",
+ "country": "*",
+ "name": "GEDTM30 v1.2 (OpenGeoHub)",
+ "url": "https://github.com/openlandmap/GEDTM30",
+ "license": "CC BY 4.0",
+ "coverage": "land from 65 S to 85 N",
+ "api_key": false,
+ "surface": "bare earth",
+ "fields": {
+  "elevation": "metres above the EGM2008 geoid, about 30 m pixels, nodata -32767"
+ },
+ "measurement": "model"
+}

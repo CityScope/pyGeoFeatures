@@ -5,7 +5,9 @@ Modules:
     dates: partial dates and "did it exist on a day".
     stations: stations and stops from Wikidata and OpenStreetMap.
     transit_lines: public transport lines and stops of OpenStreetMap.
-    roads: roads with their dates from OpenStreetMap.
+    roads: roads, with the dates of OpenStreetMap.
+    streets: streets and paths.
+    railways: rail, metro and tram tracks.
     opening: opening dates of any points.
 """
 

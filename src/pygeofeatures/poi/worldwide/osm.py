@@ -52,6 +52,22 @@ def _gdf_to_polars(gdf: gpd.GeoDataFrame) -> pl.DataFrame:
     return df.with_columns(pl.Series("geometry", wkb, dtype=pl.Binary))
 
 
+GREEN_TAGS = [{"leisure": ["garden", "park"]}, {"landuse": ["greenfield", "grass", "forest"]}]
+
+
+def green_polygons(bounds: object, pbf_path: Optional[str] = None) -> gpd.GeoDataFrame:
+    """Parks, gardens, forests and grass of OSM as mapped, without merging.
+
+    Args:
+        bounds: See :func:`load_pois`.
+        pbf_path: See :func:`load_pois`.
+
+    Returns:
+        Polygons (EPSG:4326).
+    """
+    return _polars_wkb_to_gdf(load_features(GREEN_TAGS, bounds, pbf_path).select("geometry"), crs=4326)
+
+
 def green_areas(bounds: object, min_area: float = 200, min_width: float = 10, buffer: float = 5, pbf_path: Optional[str] = None) -> pl.DataFrame:
     """Read green-space polygons (parks, gardens, forests, grass) from OSM.
 
@@ -70,8 +86,7 @@ def green_areas(bounds: object, min_area: float = 200, min_width: float = 10, bu
     Returns:
         Polars DataFrame with a WKB ``geometry`` column, in the CRS of ``bounds``.
     """
-    tags = [{"leisure": ["garden", "park"]}, {"landuse": ["greenfield", "grass", "forest"]}]
-    gdf = _polars_wkb_to_gdf(load_features(tags, bounds, pbf_path).select("geometry"), crs=4326)
+    gdf = green_polygons(bounds, pbf_path)
     out_crs = getattr(bounds, "crs", None) or 4326
     if gdf.empty:
         return _gdf_to_polars(gdf.to_crs(out_crs))

@@ -48,6 +48,76 @@
     0,
     null
    ]
+  },
+  "floors_above": {
+   "info": "Floors above ground",
+   "definition": "Floors above ground (for buildings made of parts: footprint-weighted mean of the parts).",
+   "unit": "",
+   "global": null,
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  "floors_below": {
+   "info": "Floors below ground",
+   "definition": "Floors below ground.",
+   "unit": "",
+   "global": null,
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
+  },
+  "use_class": {
+   "info": "Unified main use",
+   "definition": "Unified main use (see each source schema's use_map).",
+   "unit": "",
+   "global": null,
+   "scope": "global",
+   "dtype": "str",
+   "kind": "categorical",
+   "categories": {
+    "residential": "Residential",
+    "mixed": "Mixed",
+    "commercial": "Commercial",
+    "office": "Office",
+    "industrial": "Industrial",
+    "public": "Public",
+    "education": "Education",
+    "religious": "Religious",
+    "agricultural": "Agricultural",
+    "other": "Other",
+    "unknown": "Unknown"
+   }
+  },
+  "use_original": {
+   "info": "Source's use code",
+   "definition": "The source's own use / occupancy code.",
+   "unit": "",
+   "global": null,
+   "scope": "global",
+   "dtype": "str",
+   "kind": "text"
+  },
+  "year_built": {
+   "info": "Year of construction",
+   "definition": "Year of construction (start of lifespan where that is what the source records).",
+   "unit": "",
+   "global": null,
+   "scope": "global",
+   "dtype": "float",
+   "kind": "numeric",
+   "range": [
+    0,
+    null
+   ]
   }
  }
 }

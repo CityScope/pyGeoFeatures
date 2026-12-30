@@ -1,0 +1,14 @@
+{
+ "source": "fabdem",
+ "country": "*",
+ "name": "FABDEM V1-2 (University of Bristol and Fathom)",
+ "url": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+ "license": "CC BY-NC-SA 4.0, non commercial use only",
+ "coverage": "land from 60 S to 80 N",
+ "api_key": false,
+ "surface": "bare earth",
+ "fields": {
+  "elevation": "metres above the EGM2008 geoid, about 30 m pixels, nodata -32767"
+ },
+ "measurement": "model"
+}

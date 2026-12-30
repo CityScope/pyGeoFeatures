@@ -1,0 +1,45 @@
+{
+ "source": "overture",
+ "country": "*",
+ "name": "Overture Maps buildings",
+ "url": "https://docs.overturemaps.org/guides/buildings/",
+ "license": "ODbL 1.0 (OpenStreetMap contributors, Overture Maps Foundation and the source named per building)",
+ "coverage": "worldwide; use, floors and height only where the underlying source has them",
+ "api_key": false,
+ "fields": {
+  "building_id": "id (GERS)",
+  "footprint_m2": "area of the geometry",
+  "floors_above": "num_floors",
+  "floors_below": "num_floors_underground",
+  "height_m": "height",
+  "built_area_m2": "footprint x floors, else x height",
+  "use_class": "subtype (and class office)",
+  "use_original": "subtype:class"
+ },
+ "use_map": {
+  "residential": "residential",
+  "commercial": "commercial",
+  "entertainment": "commercial",
+  "industrial": "industrial",
+  "agricultural": "agricultural",
+  "civic": "public",
+  "medical": "public",
+  "military": "public",
+  "transportation": "public",
+  "education": "education",
+  "religious": "religious",
+  "service": "other",
+  "outbuilding": "other"
+ },
+ "measurement": "count",
+ "country_columns": {
+  "building_id": "building_id",
+  "footprint_m2": "footprint_m2",
+  "built_area_m2": "built_area_m2",
+  "floors_above": "floors_above",
+  "floors_below": "floors_below",
+  "height_m": "height_m",
+  "use_class": "use_class",
+  "use_original": "use_original"
+ }
+}

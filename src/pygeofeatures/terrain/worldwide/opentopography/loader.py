@@ -16,6 +16,7 @@ def load(aoi: gpd.GeoDataFrame, cache: Path, model: str, margin: float, refresh:
     import requests
 
     from pygeofeatures.api_keys import resolve_api_key
+    from pygeofeatures.clients.raster import tag
 
     w, s, e, n = aoi.to_crs(4326).total_bounds
     dx, dy = (e - w) * margin, (n - s) * margin
@@ -32,5 +33,6 @@ def load(aoi: gpd.GeoDataFrame, cache: Path, model: str, margin: float, refresh:
     if r.status_code != 200:
         raise RuntimeError(f"OpenTopography download failed (HTTP {r.status_code}): {r.text[:200]}")
     path.write_bytes(r.content)
+    tag(path, model)
     time.sleep(1.0)   # never a burst of requests
     return path
