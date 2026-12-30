@@ -1,11 +1,9 @@
-"""Cache folders, under the root shared by all the packages (``geohierarchy.cache``).
+"""Cache folders, under the root of geohierarchy (``geohierarchy.cache``).
 
 Order for OpenStreetMap: the function's folder argument, ``PYGEOFEATURES_CACHE_DIR``, the shared settings. Files are in the ``osm`` sub-folder.
 Other downloads: see `folder`.
 """
 from __future__ import annotations
-
-import os
 
 from pathlib import Path
 from typing import Optional, Union
@@ -14,8 +12,6 @@ from geohierarchy.cache import package_cache_dir
 
 #: variable that moves only this package's cache
 ENV_VAR = "PYGEOFEATURES_CACHE_DIR"
-#: older variable that also holds ``osm/``; kept so that files on disk are not downloaded again
-_SHARED_OSM_ENV_VAR = "URBANACCESSANALYZER_CACHE_DIR"
 
 
 def osm_folder() -> str:
@@ -24,8 +20,7 @@ def osm_folder() -> str:
     Returns:
         Path of the folder.
     """
-    env_var = ENV_VAR if os.environ.get(ENV_VAR) else _SHARED_OSM_ENV_VAR
-    return str(package_cache_dir("", env_var, "osm", create=False))
+    return str(package_cache_dir("", ENV_VAR, "osm", create=False))
 
 
 def folder(namespace: str, cache_dir: Optional[Union[str, Path]] = None) -> Path:

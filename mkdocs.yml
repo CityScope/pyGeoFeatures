@@ -97,7 +97,6 @@ extra:
       Terrain: [terrain]
       Urbanization: [urbanization]
       Education: [education]
-      Hazards: [hazards]
       Schema, cache and clients: [schema, cache, clients, api_keys]
 
 plugins:
@@ -152,7 +151,6 @@ nav:
       - Terrain: guide/terrain.md
       - Urbanization: guide/urbanization.md
       - Schools and universities: guide/education.md
-      - Earthquakes: guide/hazards.md
       - Streets, tracks, stops and lines: guide/transport.md
   - Examples:
       - "Cambridge: map": examples/cambridge.md

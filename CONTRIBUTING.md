@@ -4,14 +4,10 @@
 
 | In | Out |
 |---|---|
-| downloading and reading geographic features (OpenStreetMap, buildings, land use, parks, water, streets, rail, stops, points of interest, terrain), their schemas | areas, H3, resampling (geohierarchy); census and statistics (pyCensus); drawing (fancymaps); **anything that reads GTFS** (pyGTFSHandler) |
+| downloading and reading geographic features (OpenStreetMap, buildings, land use, parks, water, streets, rail, stops, points of interest, terrain), their schemas | areas, H3, resampling (geohierarchy); census and statistics; drawing; **anything that reads GTFS** |
 
-```
-geohierarchy < pygeofeatures | fancymaps < pyCensus | pyGTFSHandler < UrbanAccessAnalyzer < transitLOS < TransitLOSStudies
-```
-* pygeofeatures never reads GTFS files and never depends on pyGTFSHandler. pyGTFSHandler may import pygeofeatures.
-* Never import upward or sideways.
-* Shared code goes in the lowest layer that needs it; search the lower layers before writing it.
+* An independent package on top of `geohierarchy`; its code and docs name no other package of ours.
+* Search the dependencies before writing a function: shared code goes in the lowest package that needs it.
 * Check `pyproject.toml` before adding a dependency.
 
 ## 2. Structure
@@ -28,7 +24,7 @@ geohierarchy < pygeofeatures | fancymaps < pyCensus | pyGTFSHandler < UrbanAcces
 | `src/pygeofeatures/schema.py`, `global_schema.json` | field definitions and validation |
 | `src/pygeofeatures/transport/` | stations and roads with opening dates, matching of points; `streets/`, `railways/`, `transit_lines/` |
 | `src/pygeofeatures/poi/` | points of interest and green areas |
-| `src/pygeofeatures/education/`, `hazards/` | schools and universities; earthquakes |
+| `src/pygeofeatures/education/` | schools and universities |
 | `<topic>/{worldwide\|regions/<country>}/` | a source of a topic; made when it holds code |
 | `examples/` | notebooks; git keeps them without outputs |
 | `tests/` | pytest, no network (network tests marked `network`, skipped by default) |

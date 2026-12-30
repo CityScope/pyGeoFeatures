@@ -3,11 +3,12 @@ title: pygeofeatures
 headline: "Geographic features, one schema"
 lead: "OpenStreetMap features, buildings, land use and terrain of any area."
 start: getting-started/installation/
-examples: getting-started/quickstart/
+examples: examples/cambridge/
+map: examples/cambridge_result.html
 art: "Streets, buildings, water and parks of Cambridge"
 ---
 
-pygeofeatures downloads and reads geographic features. It never reads GTFS files: that is [pyGTFSHandler](https://cityscope.github.io/pyGTFSHandler/).
+pygeofeatures downloads and reads geographic features.
 
 | Start | |
 |---|---|

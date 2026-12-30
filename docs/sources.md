@@ -29,12 +29,6 @@
 | Spain | State register of non-university centres (Ministry of Education) | Centres, ownership, levels, vocational training | not stated | <https://www.educacion.gob.es/centros/> | `pygeofeatures.education.regions.spain.rcd` | implemented |
 | Spain | Education services (Eurostat GISCO, from the register) | Locations | not stated for Spain | <https://gisco-services.ec.europa.eu/pub/education/> | the same | implemented |
 
-## Hazards
-
-| Country | Source | What | Licence | URL | Loader | Status |
-|---|---|---|---|---|---|---|
-| Worldwide | ANSS ComCat (USGS) | Earthquakes | public domain | <https://earthquake.usgs.gov/fdsnws/event/1/> | `pygeofeatures.hazards` | implemented |
-
 ## Terrain
 
 | Country | Source | What | Licence | URL | Loader | Status |
