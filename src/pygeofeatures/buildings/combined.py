@@ -55,7 +55,7 @@ def _source_order(aoi: gpd.GeoDataFrame, country: Optional[str], sources: Option
         country = country or _country_of(aoi, cache_dir)
         here = Path(__file__).resolve().parent
         official = [s for s in BY_COUNTRY.get(country, []) if (here / SOURCES[s].replace(".", "/") / "loader.py").is_file()]
-        sources = [*official, *WORLDWIDE]
+        sources = list(dict.fromkeys([*official, *WORLDWIDE]))
     unknown = [s for s in sources if s not in SOURCES and s not in own]
     if unknown:
         raise ValueError(f"unknown building sources {unknown}; known: {sorted(SOURCES)}")

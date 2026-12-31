@@ -75,4 +75,8 @@ def load(aoi: Optional[gpd.GeoDataFrame] = None, layers: Optional[Iterable[str]]
     parts = []
     for k in layers or FILES:
         parts += _read(cached(FILES[k], folder / FILES[k].rsplit("/", 1)[1]), k, box)
-    return ogc.within(ogc.concat(parts), aoi)
+    out = ogc.within(ogc.concat(parts), aoi)
+    for column in ("kind", "layer", "name", "strict", "source_id"):   # no site in the area: the columns stay
+        if column not in out:
+            out[column] = []
+    return out

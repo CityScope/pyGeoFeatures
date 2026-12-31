@@ -27,7 +27,7 @@ def list_sources() -> pd.DataFrame:
         if not (here / module.replace(".", "/") / "loader.py").is_file():
             continue
         schema = source_schema(source)
-        countries = [c for c, names in BY_COUNTRY.items() if source in names]
+        countries = [c for c, names in BY_COUNTRY.items() if source in names and source not in _WORLDWIDE]
         footprints = source not in NO_FOOTPRINT
         rows.append({"source": source, **{k: schema.get(k) for k in ("name", "license", "url", "citation")}, "countries": countries,
                      "footprints": footprints, "default": footprints and (source in _WORLDWIDE or bool(countries))})

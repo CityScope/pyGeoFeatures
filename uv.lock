@@ -351,7 +351,7 @@ wheels = [
 [[package]]
 name = "geohierarchy"
 version = "1.0.0"
-source = { git = "https://github.com/CityScope/geohierarchy?rev=more-sources-and-layers#39fc2da45fb2c67228feb708cb2ba6c4eb94a427" }
+source = { git = "https://github.com/CityScope/geohierarchy.git#39fc2da45fb2c67228feb708cb2ba6c4eb94a427" }
 dependencies = [
     { name = "fiona" },
     { name = "geopandas" },
@@ -1202,7 +1202,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "duckdb", specifier = ">=1.1.0" },
-    { name = "geohierarchy", git = "https://github.com/CityScope/geohierarchy?rev=more-sources-and-layers" },
+    { name = "geohierarchy", git = "https://github.com/CityScope/geohierarchy.git" },
     { name = "geopandas", specifier = ">=0.14.0" },
     { name = "h3", specifier = ">=4.0.0" },
     { name = "h3ronpy", specifier = ">=0.21.0" },

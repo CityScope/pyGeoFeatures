@@ -56,7 +56,6 @@ SOURCES = {
     "dk_copenhagen": "regions.denmark.copenhagen",
     "ee_etak": "regions.estonia.etak",
     "eu_eubucco": "regions.europe.eubucco",
-    "eu_overture": "regions.europe.overture",
     "fi_ryhti": "regions.finland.ryhti",
     "fr_bdtopo": "regions.france.bdtopo",
     "gb_os_openmap": "regions.united_kingdom.os_openmap",
@@ -72,9 +71,9 @@ SOURCES = {
 }
 #: the cadaster sources of each country, best first (GBA fills what none of them covers)
 BY_COUNTRY = {
-    "ARM": ["eu_overture"],
+    "ARM": ["overture"],
     "AUT": ["at_bev_dlm"],
-    "AZE": ["eu_overture"],
+    "AZE": ["overture"],
     "BEL": ["be_urbis", "be_grb", "be_picc"],
     "BGR": ["bg_kais"],
     "CAN": ["ca_toronto_massing", "ca_nrcan"],
@@ -86,13 +85,13 @@ BY_COUNTRY = {
     "FIN": ["fi_ryhti"],
     "FRA": ["fr_bdtopo"],
     "GBR": ["gb_os_openmap"],
-    "GEO": ["eu_overture"],
+    "GEO": ["overture"],
     "IRL": ["ie_tailte"],
     "LTU": ["lt_ntr"],
     "LUX": ["lu_act_footprints"],
     "NLD": ["nl_bag3d"],
     "ROU": ["ro_ancpi"],
-    "TUR": ["eu_overture"],
+    "TUR": ["overture"],
     "USA": ["us_nsi"],
 }
 
